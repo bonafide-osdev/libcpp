@@ -1,0 +1,5 @@
+START_FILE=$(STAGING)/lib/startcpp.o
+ALL_OBJS+=$(STAGING)/lib/libc++.a
+LDOPTS+=$(STAGING)/lib/libc++.a
+
+include $(BUILD_HELPERS)/Makefile.user

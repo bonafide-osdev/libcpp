@@ -12,4 +12,11 @@ LIB_NAME = libc++
 
 INSTALL_LIBS = libc++.a startcpp.o
 
+# The template C++ programs include, a wrapper around lib's
+install-dev-extras:
+	@mkdir -p $(DESTDIR)/build/
+	@cp Makefile.user $(DESTDIR)/build/Makefile.user-c++
+
+install-dev: install-dev-extras
+
 include $(BUILD_HELPERS)/Makefile.common
