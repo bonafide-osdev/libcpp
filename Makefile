@@ -6,18 +6,10 @@ CLEAN = libc++.a
 all: $(OBJECTS) libc++.a
 
 CFLAGS += -I$(STAGING)/include
-CXXFLAGS += -I$(STAGING)/include/c++
+CXXFLAGS += -I$(STAGING)/include/c++ -I$(STAGING)/include
 
 LIB_NAME = libc++
 
 INSTALL_LIBS = libc++.a startcpp.o
-
-# The template and linker script C++ programs build with
-install-dev-extras:
-	@mkdir -p $(DESTDIR)/build/
-	@cp Makefile.user $(DESTDIR)/build/Makefile.user-c++
-	@cp link.ld $(DESTDIR)/build/user-c++-link.ld
-
-install-dev: install-dev-extras
 
 include $(BUILD_HELPERS)/Makefile.common

@@ -4,6 +4,8 @@
  * hierarchy the constructors could be called in an incorrect order!
  */
 
+#include "os.h"
+
 // Called from startcpp.s around main()
 void _main(void);
 void _atexit(void);
@@ -33,6 +35,8 @@ void _main(void)
 
 void _atexit(void)
 {
+	if (thread_count() != 1) return;
+
 	//Walk and call the deconstructors in the dtor_list
 	
 	//the dtor list is defined in the linker script

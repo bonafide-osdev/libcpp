@@ -1,16 +1,10 @@
 #include "iostream"
 #include "types"
+#include "locks.h"
+#include "diag.h"
+#include "os.h"
+#include "string.h"
 
-extern "C" {
-	void release_startup_lock(void);
-	void grab_startup_lock(void);
-	thread_num get_console(void);
-	void send_ipc(thread_num, u32, void *, size_t, void *, size_t);
-	void receive_ipc(thread_num, u32, void *, size_t, void *, size_t);
-	size_t strlen(const char *);
-	void i_give_up(void);
-	thread_num find_ipc_name(char *);
-}
 static void itoa(char *, int, int, bool);
 
 display::display() {
