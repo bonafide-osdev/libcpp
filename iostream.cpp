@@ -6,7 +6,6 @@
 #include "string.h"
 #include "stdio.h"
 #include "stdlib.h"
-#undef putchar	// stdio.h's putchar() macro would rename display::putchar
 
 static void itoa(char *, int, int, bool);
 
