@@ -4,6 +4,9 @@
 #include "diag.h"
 #include "os.h"
 #include "string.h"
+#include "stdio.h"
+#include "stdlib.h"
+#undef putchar	// stdio.h's putchar() macro would rename display::putchar
 
 static void itoa(char *, int, int, bool);
 
@@ -47,23 +50,23 @@ static void itoa(char *buf, int base, int d, bool sign)
 	char *p1, *p2;
 	unsigned long ud = d;
 
-	/* If signed number and D is minus, put `-' in the head.  */
+	// If signed number and D is minus, put `-' in the head.
 	if (sign && d < 0) {
 		*p++ = '-';
 		buf++;
 		ud = -d;
 	}
 
-	/* Divide UD by DIVISOR until UD == 0.  */
+	// Divide UD by DIVISOR until UD == 0.
 	do {
 		int remainder = ud % base;
 		*p++ = (remainder < 10) ? remainder + '0' : remainder + 'A' - 10;
 	} while (ud /= base);
 
-	/* Terminate BUF.  */
+	// Terminate BUF.
 	*p = 0;
 
-	/* Reverse BUF.  */
+	// Reverse BUF.
 	p1 = buf;
 	p2 = p - 1;
 	while (p1 < p2) {
