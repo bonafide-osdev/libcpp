@@ -4,7 +4,6 @@
 #include "diag.h"
 #include "os.h"
 #include "string.h"
-#include "console.h"
 
 static void itoa(char *, int, int, bool);
 
@@ -15,10 +14,7 @@ display::display() {
 display::~display() {}
 
 void display::putstr(const char *string) {
-	//grab_startup_lock();
-	// the console wants CODE_console_print and a terminated string
-	send_ipc(get_console(), CODE_console_print, (void *)string, strlen(string) + 1, NULL, 0);
-	//release_startup_lock();
+	printf("%s",string);
 }
 
 void display::putint(int i)
@@ -32,10 +28,7 @@ void display::putint(int i)
 
 void display::putchar(char c)
 {
-	//grab_startup_lock();
-	char str[2] = { c, 0 };
-	send_ipc(get_console(), CODE_console_print, str, 2, NULL, 0);
-	//release_startup_lock();
+	printf("%c",c);
 }
 
 void display::setbase(int i)
