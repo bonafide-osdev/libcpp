@@ -14,9 +14,9 @@ display::display() {
 display::~display() {}
 
 void display::putstr(const char *string) {
-	grab_startup_lock();
+	//grab_startup_lock();
 	send_ipc(get_console(), 0, (void *)string, strlen(string), NULL, 0);
-	release_startup_lock();
+	//release_startup_lock();
 }
 
 void display::putint(int i)
@@ -30,9 +30,9 @@ void display::putint(int i)
 
 void display::putchar(char c)
 {
-	grab_startup_lock();
+	//grab_startup_lock();
 	send_ipc(get_console(), 0, &c, 1, NULL, 0);
-	release_startup_lock();
+	//release_startup_lock();
 }
 
 void display::setbase(int i)
