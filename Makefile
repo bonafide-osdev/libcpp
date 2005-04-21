@@ -1,6 +1,6 @@
-C_CODE = support.c
+C_CODE = 
 CPP_CODE = iostream.cpp newanddelete.cpp
-ASM_CODE = startcpp.s
+ASM_CODE =
 CLEAN = libc++.a
 
 all: $(OBJECTS) libc++.a
@@ -10,7 +10,7 @@ CXXFLAGS += -I$(STAGING)/include/c++ -I$(STAGING)/include
 
 LIB_NAME = libc++
 
-INSTALL_LIBS = libc++.a startcpp.o
+INSTALL_LIBS = libc++.a
 
 # The template C++ programs include, a wrapper around lib's
 install-dev-extras:

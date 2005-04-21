@@ -1,4 +1,4 @@
-START_FILE=$(STAGING)/lib/startcpp.o
+# (lib's start.o starts C++ programs too, constructors and all)
 ALL_OBJS+=$(STAGING)/lib/libc++.a
 LDOPTS+=$(STAGING)/lib/libc++.a
 
