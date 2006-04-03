@@ -16,7 +16,7 @@ display::display() {
 display::~display() {}
 
 void display::putstr(const char *string) {
-	dprintf("%s",string);
+	debug_printf("%s",string);
 }
 
 void display::putint(int i)
@@ -30,7 +30,7 @@ void display::putint(int i)
 
 void display::putchar(char c)
 {
-	dprintf("%c",c);
+	debug_printf("%c",c);
 }
 
 void display::setbase(int i)

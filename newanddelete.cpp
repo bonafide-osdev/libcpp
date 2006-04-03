@@ -1,5 +1,5 @@
 #include "types.h"
-#include "malloc.h"
+#include "stdlib.h"
 
 void* operator new(size_t size)
 {
